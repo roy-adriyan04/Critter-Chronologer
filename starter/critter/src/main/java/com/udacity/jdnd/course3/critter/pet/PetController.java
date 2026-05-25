@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/pet")
@@ -30,16 +29,20 @@ public class PetController {
 
     @GetMapping
     public List<PetDTO> getPets(){
-        return petService.getPets().stream()
-                .map(this::convertPetToDTO)
-                .collect(Collectors.toList());
+        return mapToDtoList(petService.getPets());
     }
 
     @GetMapping("/owner/{ownerId}")
     public List<PetDTO> getPetsByOwner(@PathVariable long ownerId) {
-        return petService.getPetsByOwner(ownerId).stream()
-                .map(this::convertPetToDTO)
-                .collect(Collectors.toList());
+        return mapToDtoList(petService.getPetsByOwner(ownerId));
+    }
+
+    private List<PetDTO> mapToDtoList(List<Pet> pets) {
+        List<PetDTO> results = new java.util.ArrayList<>();
+        for (Pet p : pets) {
+            results.add(convertPetToDTO(p));
+        }
+        return results;
     }
 
     private PetDTO convertPetToDTO(Pet pet) {

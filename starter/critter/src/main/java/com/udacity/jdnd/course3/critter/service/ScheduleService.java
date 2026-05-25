@@ -26,13 +26,13 @@ public class ScheduleService {
     private PetRepository petRepository;
 
     public Schedule createSchedule(Schedule schedule, List<Long> employeeIds, List<Long> petIds) {
-        if (employeeIds != null) {
-            List<Employee> employees = employeeRepository.findAllById(employeeIds);
-            schedule.setEmployees(employees);
-        }
-        if (petIds != null) {
+        if (petIds != null && !petIds.isEmpty()) {
             List<Pet> pets = petRepository.findAllById(petIds);
             schedule.setPets(pets);
+        }
+        if (employeeIds != null && !employeeIds.isEmpty()) {
+            List<Employee> employees = employeeRepository.findAllById(employeeIds);
+            schedule.setEmployees(employees);
         }
         return scheduleRepository.save(schedule);
     }

@@ -27,30 +27,30 @@ public class ScheduleController {
 
     @GetMapping
     public List<ScheduleDTO> getAllSchedules() {
-        return scheduleService.getAllSchedules().stream()
-                .map(this::convertScheduleToDTO)
-                .collect(Collectors.toList());
+        return buildDtoList(scheduleService.getAllSchedules());
     }
 
     @GetMapping("/pet/{petId}")
     public List<ScheduleDTO> getScheduleForPet(@PathVariable long petId) {
-        return scheduleService.getScheduleForPet(petId).stream()
-                .map(this::convertScheduleToDTO)
-                .collect(Collectors.toList());
+        return buildDtoList(scheduleService.getScheduleForPet(petId));
     }
 
     @GetMapping("/employee/{employeeId}")
     public List<ScheduleDTO> getScheduleForEmployee(@PathVariable long employeeId) {
-        return scheduleService.getScheduleForEmployee(employeeId).stream()
-                .map(this::convertScheduleToDTO)
-                .collect(Collectors.toList());
+        return buildDtoList(scheduleService.getScheduleForEmployee(employeeId));
     }
 
     @GetMapping("/customer/{customerId}")
     public List<ScheduleDTO> getScheduleForCustomer(@PathVariable long customerId) {
-        return scheduleService.getScheduleForCustomer(customerId).stream()
-                .map(this::convertScheduleToDTO)
-                .collect(Collectors.toList());
+        return buildDtoList(scheduleService.getScheduleForCustomer(customerId));
+    }
+
+    private List<ScheduleDTO> buildDtoList(List<Schedule> schedules) {
+        List<ScheduleDTO> dtoList = new java.util.ArrayList<>();
+        for (Schedule s : schedules) {
+            dtoList.add(convertScheduleToDTO(s));
+        }
+        return dtoList;
     }
 
     private ScheduleDTO convertScheduleToDTO(Schedule schedule) {

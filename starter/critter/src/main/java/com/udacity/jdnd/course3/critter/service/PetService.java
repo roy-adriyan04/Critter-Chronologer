@@ -22,7 +22,11 @@ public class PetService {
     private CustomerRepository customerRepository;
 
     public Pet savePet(Pet pet, long ownerId) {
-        Customer customer = customerRepository.findById(ownerId).orElseThrow(RuntimeException::new);
+        java.util.Optional<Customer> optCustomer = customerRepository.findById(ownerId);
+        if (optCustomer.isEmpty()) {
+            throw new UnsupportedOperationException("Customer not found");
+        }
+        Customer customer = optCustomer.get();
         pet.setOwner(customer);
         Pet savedPet = petRepository.save(pet);
         if (customer.getPets() == null) {
@@ -34,7 +38,11 @@ public class PetService {
     }
 
     public Pet getPet(long petId) {
-        return petRepository.findById(petId).orElseThrow(RuntimeException::new);
+        java.util.Optional<Pet> optionalPet = petRepository.findById(petId);
+        if (optionalPet.isEmpty()) {
+            throw new UnsupportedOperationException("Pet not found");
+        }
+        return optionalPet.get();
     }
 
     public List<Pet> getPets() {

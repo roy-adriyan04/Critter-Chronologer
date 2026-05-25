@@ -29,7 +29,10 @@ public class CustomerService {
     }
 
     public Customer getOwnerByPet(long petId) {
-        Pet pet = petRepository.findById(petId).orElseThrow(RuntimeException::new);
-        return pet.getOwner();
+        java.util.Optional<Pet> optionalPet = petRepository.findById(petId);
+        if (optionalPet.isEmpty()) {
+            throw new UnsupportedOperationException("Pet not found");
+        }
+        return optionalPet.get().getOwner();
     }
 }

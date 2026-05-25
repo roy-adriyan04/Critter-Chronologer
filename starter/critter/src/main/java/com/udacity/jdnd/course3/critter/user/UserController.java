@@ -32,9 +32,7 @@ public class UserController {
 
     @GetMapping("/customer")
     public List<CustomerDTO> getAllCustomers(){
-        return customerService.getAllCustomers().stream()
-                .map(this::convertCustomerToDTO)
-                .collect(Collectors.toList());
+        return mapCustomersToDto(customerService.getAllCustomers());
     }
 
     @GetMapping("/customer/pet/{petId}")
@@ -62,10 +60,23 @@ public class UserController {
 
     @GetMapping("/employee/availability")
     public List<EmployeeDTO> findEmployeesForService(@RequestBody EmployeeRequestDTO employeeDTO) {
-        return employeeService.findEmployeesForService(employeeDTO.getSkills(), employeeDTO.getDate().getDayOfWeek())
-                .stream()
-                .map(this::convertEmployeeToDTO)
-                .collect(Collectors.toList());
+        return mapEmployeesToDto(employeeService.findEmployeesForService(employeeDTO.getSkills(), employeeDTO.getDate().getDayOfWeek()));
+    }
+
+    private List<CustomerDTO> mapCustomersToDto(List<Customer> customers) {
+        List<CustomerDTO> dtoList = new java.util.ArrayList<>();
+        for (Customer c : customers) {
+            dtoList.add(convertCustomerToDTO(c));
+        }
+        return dtoList;
+    }
+
+    private List<EmployeeDTO> mapEmployeesToDto(List<Employee> employees) {
+        List<EmployeeDTO> dtoList = new java.util.ArrayList<>();
+        for (Employee e : employees) {
+            dtoList.add(convertEmployeeToDTO(e));
+        }
+        return dtoList;
     }
 
     private CustomerDTO convertCustomerToDTO(Customer customer) {
