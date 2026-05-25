@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8082/user/customer
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Alex\",\r
+
+    \  \"phoneNumber\": \"1234567890\"\r
+
+    }"
+order: 1000

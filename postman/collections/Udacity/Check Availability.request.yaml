@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8082/user/employee/availability
+method: GET
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+    	"date": "2019-12-17",
+    	"skills": ["PETTING", "FEEDING"]
+    }
+order: 5000

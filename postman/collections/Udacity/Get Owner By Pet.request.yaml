@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8082/user/customer/pet/1
+method: GET
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: ""
+order: 13000

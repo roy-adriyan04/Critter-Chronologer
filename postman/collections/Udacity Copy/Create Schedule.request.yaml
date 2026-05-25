@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8082/user/employee/1
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '["MONDAY", "TUESDAY", "FRIDAY"]'
+order: 6000

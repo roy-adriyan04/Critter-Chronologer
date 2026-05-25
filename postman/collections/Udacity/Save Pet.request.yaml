@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:8082/pet
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"type\": \"CAT\",\r
+
+    \  \"name\": \"Kilo\",\r
+
+    \  \"birthDate\": \"2019-12-16T04:43:57.995Z\",\r
+
+    \  \"notes\": \"HI KILO\"\r
+
+    , \"ownerId\": \"1\"
+
+    }"
+order: 2000
